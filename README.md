@@ -22,6 +22,25 @@ It is not a package manager. SAPM installs static content; plaze runs jobs.
 
 FQ project name: `salotz.plaze`.
 
+## Declarations
+
+Per [RFC 014: Project declarations](https://github.com/salotz/rfcs/tree/master/rfcs/salotz.014_project-declarations)
+(`salotz.014_project-declarations`):
+
+| topic              | stance      |
+|--------------------|-------------|
+| lifecycle phase    | prototype   |
+| maintenance intent | as-is       |
+| authorship         | vibe-coded  |
+| contributions      | closed      |
+| support            | none        |
+
+This project is experimental only.
+It was produced entirely by conversational prompting in one session, with no prior spec and no systematic review.
+Do not depend on the CLI, play format, or catalog.
+Treat structure and edge behavior as suspect until proven.
+APIs and storage may vanish; success is learning, not adoption.
+
 ## Quick start
 
 ```sh

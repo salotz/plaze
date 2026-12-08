@@ -1,0 +1,6 @@
+# Portable PRJX project metadata (salotz RFC 28).
+# FQ project name => salotz.plaze
+
+[project]
+name = "plaze"
+namespace = "salotz"

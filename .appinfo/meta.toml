@@ -1,0 +1,73 @@
+# Application info (salotz RFC 030) + environment registry (RFC 031).
+# Name form: RFC 027 (PLAZE__ field style).
+# Keep aligned with internal/envvars.
+
+version = "v0"
+
+[project]
+name = "plaze"
+summary = "Launcher for named agent plays"
+uri = "https://github.com/salotz/plaze"
+
+[products.plz-cli]
+name = "plz CLI"
+command = "plz"
+summary = "Please do this: run a named play from the catalog"
+description = """
+Discovers play packages (PLAY.md), resolves short and fully qualified names,
+selects a model (preferred or fallback), and launches Goose or prints the
+expanded prompt.
+"""
+uri = "https://github.com/salotz/plaze"
+
+[env]
+env_prefix = "PLAZE"
+
+[env.vars.PLAZE__CONFIG_DIR]
+description = "Directory containing config.toml and optional plays/."
+type = "string"
+policy = "warn"
+default = { resolution = "Uses ${XDG_CONFIG_HOME}/plaze when XDG_CONFIG_HOME is set; otherwise ~/.config/plaze." }
+groups = ["config", "primary"]
+
+[env.vars.PLAZE__CONFIG]
+description = "Absolute path to config.toml."
+type = "string"
+policy = "warn"
+default = { resolution = "${PLAZE__CONFIG_DIR}/config.toml" }
+groups = ["config", "primary"]
+
+[env.vars.PLAZE__PLAY_PATH]
+description = "Extra play package roots (os path list). First wins on FQ collision."
+type = "string"
+policy = "warn"
+default = { resolution = "empty" }
+groups = ["catalog", "primary"]
+
+[env.vars.PLAZE__ACP_ARGV]
+description = "ACP agent server command (space-separated). Default: goose acp."
+type = "string"
+policy = "warn"
+default = { resolution = "goose acp, or config acp.argv" }
+groups = ["runtime", "primary"]
+
+[env.vars.XDG_CONFIG_HOME]
+description = "Base for the default config directory."
+type = "string"
+policy = "warn"
+external = true
+groups = ["platform"]
+
+[env.vars.XDG_DATA_HOME]
+description = "Base for ~/.local/share/plaze/plays."
+type = "string"
+policy = "warn"
+external = true
+groups = ["platform"]
+
+[env.vars.NO_COLOR]
+description = "Disable color when set and non-empty."
+type = "string"
+policy = "silent"
+external = true
+groups = ["platform"]

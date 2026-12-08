@@ -1,0 +1,10 @@
+# Copy to $XDG_CONFIG_HOME/plaze/config.toml if you want host overrides.
+# Missing file means defaults.
+
+[acp]
+# Any ACP agent server over stdio. Goose is the bundled example.
+argv = ["goose", "acp"]
+
+[paths]
+# Extra play package roots (directories that contain namespace/name/PLAY.md).
+play_path = []
